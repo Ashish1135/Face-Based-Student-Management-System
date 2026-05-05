@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Registration - GU University</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.register-container {
+  background: white;
+  border-radius: 24px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  width: 100%;
+  max-width: 900px;
+  overflow: hidden;
+  animation: slideUp 0.5s ease;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.register-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 32px;
+  text-align: center;
+  color: white;
+}
+
+.register-header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.register-header p {
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.register-body {
+  padding: 40px;
+}
+
+.progress-steps {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 40px;
+  position: relative;
+}
+
+.progress-steps::before {
+  content: '';
+  position: absolute;
+  top: 20px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #e2e8f0;
+  z-index: 0;
+}
+
+.progress-line {
+  position: absolute;
+  top: 20px;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  transition: width 0.3s ease;
+  z-index: 1;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  z-index: 2;
+  flex: 1;
+}
+
+.step-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: white;
+  border: 2px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  color: #a0aec0;
+  transition: all 0.3s ease;
+}
+
+.step.active .step-circle {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-color: #667eea;
+  color: white;
+}
+
+.step.completed .step-circle {
+  background: #48bb78;
+  border-color: #48bb78;
+  color: white;
+}
+
+.step-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: #a0aec0;
+  text-align: center;
+}
+
+.step.active .step-label {
+  color: #667eea;
+  font-weight: 600;
+}
+
+.step.completed .step-label {
+  color: #48bb78;
+}
+
+.form-step {
+  display: none;
+  animation: fadeIn 0.3s ease;
+}
+
+.form-step.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #2d3748;
+  margin-bottom: 8px;
+}
+
+.form-label .required {
+  color: #f56565;
+}
+
+.form-control {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid #e2e8f0;
+  border-radius: 10px;
+  font-size: 14px;
+  font-family: 'Inter', sans-serif;
+  transition: all 0.2s;
+  background: white;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102,126,234,0.1);
+}
+
+.form-control.error {
+  border-color: #f56565;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.error-message {
+  color: #f56565;
+  font-size: 12px;
+  margin-top: 4px;
+  display: none;
+}
+
+.error-message.show {
+  display: block;
+}
+
+.face-capture-section {
+  background: #f7fafc;
+  border-radius: 16px;
+  padding: 24px;
+  text-align: center;
+}
+
+.video-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  height: 360px;
+  margin: 0 auto 20px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #000;
+  border: 3px solid #e2e8f0;
+}
+
+.video-wrapper.capturing {
+  border-color: #667eea;
+  box-shadow: 0 0 0 4px rgba(102,126,234,0.2);
+}
+
+#registerVideo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#registerCanvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.face-guide {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 200px;
+  height: 250px;
+  border: 3px dashed rgba(102,126,234,0.5);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  pointer-events: none;
+}
+
+.capture-status {
+  margin: 16px 0;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  display: inline-block;
+}
+
+.capture-status.waiting {
+  background: rgba(237,137,54,0.1);
+  color: #ed8936;
+}
+
+.capture-status.detecting {
+  background: rgba(66,153,225,0.1);
+  color: #4299e1;
+}
+
+.capture-status.success {
+  background: rgba(72,187,120,0.1);
+  color: #48bb78;
+}
+
+.capture-status.error {
+  background: rgba(245,101,101,0.1);
+  color: #f56565;
+}
+
+.capture-instructions {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 20px;
+  text-align: left;
+}
+
+.capture-instructions h4 {
+  font-size: 15px;
+  font-weight: 600;
+  color: #2d3748;
+  margin-bottom: 12px;
+}
+
+.capture-instructions ul {
+  list-style: none;
+  padding: 0;
+}
+
+.capture-instructions li {
+  padding: 8px 0;
+  font-size: 13px;
+  color: #4a5568;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.capture-instructions li i {
+  color: #667eea;
+  width: 20px;
+}
+
+.captured-images {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.captured-image {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid #e2e8f0;
+}
+
+.captured-image.filled {
+  border-color: #48bb78;
+}
+
+.captured-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.captured-image .placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f7fafc;
+  color: #a0aec0;
+  font-size: 32px;
+}
+
+.captured-image .remove-btn {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #f56565;
+  color: white;
+  border: none;
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}
+
+.captured-image.filled:hover .remove-btn {
+  display: flex;
+}
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.btn {
+  flex: 1;
+  padding: 14px 24px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  box-shadow: 0 4px 12px rgba(102,126,234,0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102,126,234,0.4);
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-secondary {
+  background: white;
+  color: #667eea;
+  border: 2px solid #e2e8f0;
+}
+
+.btn-secondary:hover {
+  border-color: #667eea;
+  background: rgba(102,126,234,0.05);
+}
+
+.btn-success {
+  background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+  color: white;
+}
+
+.btn-capture {
+  background: linear-gradient(135deg, #4299e1 0%, #3182ce 100%);
+  color: white;
+  margin-top: 16px;
+}
+
+.success-screen {
+  display: none;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.success-screen.show {
+  display: block;
+}
+
+.success-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  margin: 0 auto 24px;
+  animation: scaleIn 0.5s ease;
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.success-screen h2 {
+  font-size: 24px;
+  font-weight: 700;
+  color: #2d3748;
+  margin-bottom: 12px;
+}
+
+.success-screen p {
+  font-size: 14px;
+  color: #718096;
+  margin-bottom: 24px;
+}
+
+.student-info {
+  background: #f7fafc;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 24px 0;
+  text-align: left;
+}
+
+.student-info-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.student-info-item:last-child {
+  border-bottom: none;
+}
+
+.student-info-label {
+  font-size: 13px;
+  color: #718096;
+  font-weight: 500;
+}
+
+.student-info-value {
+  font-size: 14px;
+  color: #2d3748;
+  font-weight: 600;
+}
+
+.login-link {
+  margin-top: 24px;
+}
+
+.login-link a {
+  color: #667eea;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.login-link a:hover {
+  text-decoration: underline;
+}
+
+.spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 768px) {
+  .register-body {
+    padding: 24px;
+  }
+  
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+  
+  .video-wrapper {
+    height: 280px;
+  }
+  
+  .captured-images {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .progress-steps {
+    font-size: 11px;
+  }
+  
+  .step-circle {
+    width: 32px;
+    height: 32px;
+    font-size: 12px;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="register-container">
+  <div class="register-header">
+    <h1><i class="fas fa-graduation-cap"></i> Student Registration</h1>
+    <p>Create your GU University account with secure face verification</p>
+  </div>
+
+  <div class="register-body">
+    <!-- Progress Steps -->
+    <div class="progress-steps">
+      <div class="progress-line" id="progressLine"></div>
+      <div class="step active" data-step="1">
+        <div class="step-circle">1</div>
+        <div class="step-label">Personal Info</div>
+      </div>
+      <div class="step" data-step="2">
+        <div class="step-circle">2</div>
+        <div class="step-label">Academic Details</div>
+      </div>
+      <div class="step" data-step="3">
+        <div class="step-circle">3</div>
+        <div class="step-label">Face Verification</div>
+      </div>
+      <div class="step" data-step="4">
+        <div class="step-circle">4</div>
+        <div class="step-label">Complete</div>
+      </div>
+    </div>
+
+    <!-- Registration Form -->
+    <form id="registrationForm">
+      
+      <!-- Step 1: Personal Information -->
+      <div class="form-step active" data-step="1">
+        <div class="form-group">
+          <label class="form-label">Full Name <span class="required">*</span></label>
+          <input type="text" class="form-control" id="fullName" name="fullName" required>
+          <div class="error-message" id="fullNameError"></div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Password <span class="required">*</span></label>
+            <input type="password" class="form-control" id="password" name="password" required>
+            <div class="error-message" id="passwordError"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Confirm Password <span class="required">*</span></label>
+            <input type="password" class="form-control" id="confirmPassword" name="confirmPassword" required>
+            <div class="error-message" id="confirmPasswordError"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2: Academic Details -->
+      <div class="form-step" data-step="2">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Department <span class="required">*</span></label>
+            <select class="form-control" id="department" name="department" required>
+              <option value="">Select Department</option>
+              <option value="Computer Science">Computer Science</option>
+              <option value="Information Technology">Information Technology</option>
+              <option value="Electronics">Electronics & Communication</option>
+              <option value="Mechanical">Mechanical Engineering</option>
+              <option value="Civil">Civil Engineering</option>
+              <option value="Electrical">Electrical Engineering</option>
+            </select>
+            <div class="error-message" id="departmentError"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Semester <span class="required">*</span></label>
+            <select class="form-control" id="semester" name="semester" required>
+              <option value="">Select Semester</option>
+              <option value="1">Semester 1</option>
+              <option value="2">Semester 2</option>
+              <option value="3">Semester 3</option>
+              <option value="4">Semester 4</option>
+              <option value="5">Semester 5</option>
+              <option value="6">Semester 6</option>
+              <option value="7">Semester 7</option>
+              <option value="8">Semester 8</option>
+            </select>
+            <div class="error-message" id="semesterError"></div>
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label">Batch/Year <span class="required">*</span></label>
+          <select class="form-control" id="batch" name="batch" required>
+            <option value="">Select Batch</option>
+            <option value="2021-2025">2021-2025</option>
+            <option value="2022-2026">2022-2026</option>
+            <option value="2023-2027">2023-2027</option>
+            <option value="2024-2028">2024-2028</option>
+            <option value="2025-2029">2025-2029</option>
+            <option value="2026-2030">2026-2030</option>
+          </select>
+          <div class="error-message" id="batchError"></div>
+        </div>
+      </div>
+
+      <!-- Step 3: Face Verification -->
+      <div class="form-step" data-step="3">
+        <div class="face-capture-section">
+          <h3 style="margin-bottom: 16px; color: #2d3748;">Face Verification Setup</h3>
+          <p style="color: #718096; font-size: 14px; margin-bottom: 24px;">
+            Capture 3-5 images of your face from slight angle changes for safer login.
+          </p>
+          
+          <div class="video-wrapper" id="videoWrapper">
+            <video id="registerVideo" autoplay playsinline></video>
+            <canvas id="registerCanvas"></canvas>
+            <div class="face-guide"></div>
+          </div>
+          
+          <div class="capture-status waiting" id="captureStatus">
+            <i class="fas fa-camera"></i> Position your face in the guide
+          </div>
+          
+          <button type="button" class="btn btn-capture" id="captureBtn">
+            <i class="fas fa-camera"></i> Capture Photo
+          </button>
+          
+          <div class="captured-images">
+            <div class="captured-image" id="capture1">
+              <div class="placeholder"><i class="fas fa-user"></i></div>
+              <button type="button" class="remove-btn" onclick="removeCapture(1)"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="captured-image" id="capture2">
+              <div class="placeholder"><i class="fas fa-user"></i></div>
+              <button type="button" class="remove-btn" onclick="removeCapture(2)"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="captured-image" id="capture3">
+              <div class="placeholder"><i class="fas fa-user"></i></div>
+              <button type="button" class="remove-btn" onclick="removeCapture(3)"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="captured-image" id="capture4">
+              <div class="placeholder"><i class="fas fa-user"></i></div>
+              <button type="button" class="remove-btn" onclick="removeCapture(4)"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="captured-image" id="capture5">
+              <div class="placeholder"><i class="fas fa-user"></i></div>
+              <button type="button" class="remove-btn" onclick="removeCapture(5)"><i class="fas fa-times"></i></button>
+            </div>
+          </div>
+          
+          <div class="capture-instructions">
+            <h4><i class="fas fa-info-circle"></i> Instructions for Best Results:</h4>
+            <ul>
+              <li><i class="fas fa-check-circle"></i> Normal room lighting is fine; keep your face visible</li>
+              <li><i class="fas fa-check-circle"></i> Look directly at the camera</li>
+              <li><i class="fas fa-check-circle"></i> Keep a neutral expression</li>
+              <li><i class="fas fa-check-circle"></i> Remove glasses if possible</li>
+              <li><i class="fas fa-check-circle"></i> Capture from slightly different angles</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 4: Success -->
+      <div class="form-step" data-step="4">
+        <div class="success-screen" id="successScreen">
+          <div class="success-icon">
+            <i class="fas fa-check"></i>
+          </div>
+          <h2>Registration Successful!</h2>
+          <p>Your account has been created with secure face verification.</p>
+          
+          <div class="student-info" id="studentInfo">
+            <!-- Will be populated with student details -->
+          </div>
+          
+          <button type="button" class="btn btn-success" onclick="window.location.href='/dashboard'">
+            <i class="fas fa-th-large"></i> Go to Dashboard
+          </button>
+          
+          <div class="login-link">
+            Already have an account? <a href="/">Login here</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form Actions -->
+      <div class="form-actions" id="formActions">
+        <button type="button" class="btn btn-secondary" id="prevBtn" onclick="previousStep()">
+          <i class="fas fa-arrow-left"></i> Previous
+        </button>
+        <button type="button" class="btn btn-primary" id="nextBtn" onclick="nextStep()">
+          Next <i class="fas fa-arrow-right"></i>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="register.js"></script>
+</body>
+</html>

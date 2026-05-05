@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - GU University</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary: #667eea;
+  --primary-dark: #764ba2;
+  --gold: #f6ad55;
+  --success: #48bb78;
+  --error: #f56565;
+  --text-dark: #1a202c;
+  --text-light: #718096;
+  --bg-light: #f7fafc;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.login-container {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+}
+
+/* Left Panel - Branding */
+.left-panel {
+  flex: 1;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 60px;
+  position: relative;
+  overflow: hidden;
+}
+
+.left-panel::before {
+  content: '';
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 50%;
+  top: -200px;
+  right: -200px;
+  animation: float 6s ease-in-out infinite;
+}
+
+.left-panel::after {
+  content: '';
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 50%;
+  bottom: -100px;
+  left: -100px;
+  animation: float 8s ease-in-out infinite reverse;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+.branding {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  color: white;
+}
+
+.logo {
+  width: 120px;
+  height: 120px;
+  background: rgba(255,255,255,0.2);
+  backdrop-filter: blur(10px);
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 32px;
+  font-size: 48px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+  animation: pulse 3s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.branding h1 {
+  font-size: 48px;
+  font-weight: 800;
+  margin-bottom: 16px;
+  text-shadow: 0 2px 20px rgba(0,0,0,0.2);
+}
+
+.branding p {
+  font-size: 18px;
+  opacity: 0.9;
+  margin-bottom: 48px;
+  font-weight: 300;
+}
+
+.stats {
+  display: flex;
+  gap: 48px;
+  margin-top: 48px;
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-value {
+  font-size: 36px;
+  font-weight: 700;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.stat-label {
+  font-size: 14px;
+  opacity: 0.8;
+  font-weight: 400;
+}
+
+/* Right Panel - Login Form */
+.right-panel {
+  flex: 1;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px;
+  position: relative;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 480px;
+  animation: slideIn 0.6s ease;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.login-header {
+  margin-bottom: 40px;
+}
+
+.login-header h2 {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+}
+
+.login-header p {
+  font-size: 15px;
+  color: var(--text-light);
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 32px;
+  background: var(--bg-light);
+  padding: 6px;
+  border-radius: 12px;
+}
+
+.tab {
+  flex: 1;
+  padding: 12px 20px;
+  border: none;
+  background: transparent;
+  color: var(--text-light);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  font-family: 'Inter', sans-serif;
+}
+
+.tab:hover {
+  color: var(--primary);
+}
+
+.tab.active {
+  background: white;
+  color: var(--primary);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+/* Tab Content */
+.tab-content {
+  display: none;
+  animation: fadeIn 0.4s ease;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Form Elements */
+.form-group {
+  margin-bottom: 24px;
+}
+
+.form-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+}
+
+.form-control {
+  width: 100%;
+  padding: 14px 16px;
+  border: 2px solid #e2e8f0;
+  border-radius: 10px;
+  font-size: 15px;
+  font-family: 'Inter', sans-serif;
+  transition: all 0.3s ease;
+  background: white;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(102,126,234,0.1);
+}
+
+.form-control::placeholder {
+  color: #cbd5e0;
+}
+
+.btn {
+  width: 100%;
+  padding: 14px 24px;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: white;
+  box-shadow: 0 4px 12px rgba(102,126,234,0.3);
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102,126,234,0.4);
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-secondary {
+  background: var(--bg-light);
+  color: var(--text-dark);
+  border: 2px solid #e2e8f0;
+}
+
+.btn-secondary:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* Face ID Section */
+.face-section {
+  text-align: center;
+}
+
+.video-container {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  height: 300px;
+  margin: 0 auto 24px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #000;
+  border: 3px solid #e2e8f0;
+}
+
+.video-container.scanning {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(102,126,234,0.2);
+}
+
+#faceVideo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.face-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.7);
+  color: white;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.face-overlay.hidden {
+  display: none;
+}
+
+.face-overlay i {
+  font-size: 48px;
+}
+
+.face-guide {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 180px;
+  height: 220px;
+  border: 3px dashed rgba(102,126,234,0.6);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  pointer-events: none;
+  display: none;
+}
+
+.video-container.scanning .face-guide {
+  display: block;
+  animation: scanPulse 2s ease-in-out infinite;
+}
+
+@keyframes scanPulse {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.05);
+    opacity: 0.6;
+  }
+}
+
+.face-status {
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.face-status.info {
+  background: rgba(66,153,225,0.1);
+  color: #4299e1;
+}
+
+.face-status.success {
+  background: rgba(72,187,120,0.1);
+  color: var(--success);
+}
+
+.face-status.error {
+  background: rgba(245,101,101,0.1);
+  color: var(--error);
+}
+
+.face-status.scanning {
+  background: rgba(102,126,234,0.1);
+  color: var(--primary);
+}
+
+/* Links */
+.form-footer {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--text-light);
+}
+
+.form-footer a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.form-footer a:hover {
+  color: var(--primary-dark);
+  text-decoration: underline;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 24px 0;
+  color: var(--text-light);
+  font-size: 14px;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #e2e8f0;
+}
+
+/* Spinner */
+.spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Alert */
+.alert {
+  padding: 12px 16px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.alert-error {
+  background: rgba(245,101,101,0.1);
+  color: var(--error);
+  border: 1px solid rgba(245,101,101,0.3);
+}
+
+.alert-success {
+  background: rgba(72,187,120,0.1);
+  color: var(--success);
+  border: 1px solid rgba(72,187,120,0.3);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .left-panel {
+    display: none;
+  }
+  
+  .right-panel {
+    flex: 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .right-panel {
+    padding: 30px 20px;
+  }
+  
+  .login-header h2 {
+    font-size: 24px;
+  }
+  
+  .tabs {
+    flex-direction: column;
+  }
+  
+  .video-container {
+    height: 240px;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="login-container">
+  <!-- Left Panel - Branding -->
+  <div class="left-panel">
+    <div class="branding">
+      <div class="logo">
+        <i class="fas fa-graduation-cap"></i>
+      </div>
+      <h1>GU University</h1>
+      <p>Your Gateway to Academic Excellence</p>
+      
+      <div class="stats">
+        <div class="stat-item">
+          <span class="stat-value">10K+</span>
+          <span class="stat-label">Students</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value">500+</span>
+          <span class="stat-label">Courses</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value">98%</span>
+          <span class="stat-label">Success Rate</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Panel - Login Form -->
+  <div class="right-panel">
+    <div class="login-card">
+      <div class="login-header">
+        <h2>Welcome Back</h2>
+        <p>Sign in to access your student portal</p>
+      </div>
+
+      <!-- Tabs -->
+      <div class="tabs">
+        <button class="tab active" onclick="switchTab('credentials')">
+          <i class="fas fa-user"></i> Credentials
+        </button>
+        <button class="tab" onclick="switchTab('faceid')">
+          <i class="fas fa-camera"></i> Face ID
+        </button>
+        <button class="tab" onclick="switchTab('admin')">
+          <i class="fas fa-shield-alt"></i> Admin
+        </button>
+      </div>
+
+      <!-- Tab 1: Student Credentials -->
+      <div class="tab-content active" id="tab-credentials">
+        <form id="credentialsForm" onsubmit="loginWithCredentials(event)">
+          <div class="form-group">
+            <label class="form-label">Email or Roll Number</label>
+            <input 
+              type="text" 
+              class="form-control" 
+              id="username" 
+              placeholder="Generated email or roll number"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input 
+              type="password" 
+              class="form-control" 
+              id="password" 
+              placeholder="Enter your password"
+              required
+            >
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="loginBtn">
+            <i class="fas fa-sign-in-alt"></i> Sign In
+          </button>
+        </form>
+
+        <div class="form-footer">
+          Don't have an account? <a href="/register">Register here</a>
+        </div>
+      </div>
+
+      <!-- Tab 2: Face ID -->
+      <div class="tab-content" id="tab-faceid">
+        <div class="face-section">
+          <div class="video-container" id="videoContainer">
+            <video id="faceVideo" autoplay playsinline muted></video>
+            <div class="face-overlay" id="faceOverlay">
+              <i class="fas fa-camera"></i>
+              <div>Click "Start Scan" to begin</div>
+            </div>
+            <div class="face-guide"></div>
+          </div>
+
+          <div class="face-status info" id="faceStatus">
+            <i class="fas fa-info-circle"></i> Position your face in the frame
+          </div>
+
+          <button class="btn btn-primary" id="scanBtn" onclick="startFaceScan()">
+            <i class="fas fa-camera"></i> Start Scan
+          </button>
+
+          <div class="divider">OR</div>
+
+          <button class="btn btn-secondary" onclick="switchTab('credentials')">
+            <i class="fas fa-keyboard"></i> Use Password Instead
+          </button>
+        </div>
+
+        <div class="form-footer">
+          Face not working? <a href="/face-verify">Re-verify your face</a>
+        </div>
+      </div>
+
+      <!-- Tab 3: Admin -->
+      <div class="tab-content" id="tab-admin">
+        <form id="adminForm" onsubmit="loginAsAdmin(event)">
+          <div class="form-group">
+            <label class="form-label">Admin Username</label>
+            <input 
+              type="text" 
+              class="form-control" 
+              id="adminUsername" 
+              placeholder="Enter admin username"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Admin Password</label>
+            <input 
+              type="password" 
+              class="form-control" 
+              id="adminPassword" 
+              placeholder="Enter admin password"
+              required
+            >
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="adminLoginBtn">
+            <i class="fas fa-shield-alt"></i> Admin Sign In
+          </button>
+        </form>
+
+        <div class="form-footer">
+          <a href="#" onclick="switchTab('credentials'); return false;">Back to student login</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Tab Switching
+function switchTab(tabName) {
+  // Update tab buttons
+  document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+  event.target.closest('.tab').classList.add('active');
+  
+  // Update tab content
+  document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+  document.getElementById(`tab-${tabName}`).classList.add('active');
+  
+  // Stop face scan if switching away from face tab
+  if (tabName !== 'faceid' && faceStream) {
+    stopFaceScan();
+  }
+}
+
+// Student Credentials Login
+async function loginWithCredentials(e) {
+  e.preventDefault();
+  
+  const username = document.getElementById('username').value;
+  const password = document.getElementById('password').value;
+  const loginBtn = document.getElementById('loginBtn');
+  
+  loginBtn.disabled = true;
+  loginBtn.innerHTML = '<span class="spinner"></span> Signing in...';
+  
+  try {
+    const response = await fetch('/api/students/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username, password }),
+      credentials: 'same-origin'
+    });
+    
+    const data = await response.json();
+    
+    if (response.ok && data.success) {
+      // Store student data
+      localStorage.setItem('studentName', data.name);
+      localStorage.setItem('studentEmail', data.email);
+      localStorage.setItem('studentRoll', data.roll_number);
+      localStorage.setItem('hasFaceData', data.has_face_data);
+      
+      // Redirect to dashboard
+      window.location.href = '/dashboard';
+    } else {
+      throw new Error(data.message || 'Invalid credentials');
+    }
+  } catch (error) {
+    alert('Login failed: ' + error.message);
+    loginBtn.disabled = false;
+    loginBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Sign In';
+  }
+}
+
+// Face ID Login
+let faceStream = null;
+let isScanning = false;
+let faceScanAbort = false;
+
+async function startFaceScan() {
+  const scanBtn = document.getElementById('scanBtn');
+  const videoContainer = document.getElementById('videoContainer');
+  const faceOverlay = document.getElementById('faceOverlay');
+  const video = document.getElementById('faceVideo');
+
+  if (isScanning) {
+    faceScanAbort = true;
+    return;
+  }
+
+  try {
+    faceScanAbort = false;
+    faceStream = await navigator.mediaDevices.getUserMedia({
+      video: { width: 1280, height: 720, facingMode: 'user' },
+      audio: false
+    });
+
+    video.srcObject = faceStream;
+    await video.play();
+    faceOverlay.classList.add('hidden');
+    videoContainer.classList.add('scanning');
+    isScanning = true;
+
+    scanBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Scanning...';
+    scanBtn.disabled = true;
+
+    await runAutoFaceLogin(video, 2);
+  } catch (error) {
+    console.error('Camera error:', error);
+    updateFaceStatus('error', cameraLoginError(error));
+    stopFaceScan(false);
+  }
+}
+
+async function runAutoFaceLogin(video, maxRetries) {
+  let lastMessage = 'Face not recognized';
+
+  for (let attempt = 0; attempt <= maxRetries; attempt++) {
+    if (faceScanAbort) return;
+
+    updateFaceStatus(
+      'scanning',
+      attempt === 0 ? 'Scanning for 5 seconds...' : `Retrying scan ${attempt}/${maxRetries}...`
+    );
+
+    const scanResult = await scanFramesForMatch(video, 5000, 750);
+    if (scanResult.success) {
+      completeFaceLogin(scanResult);
+      return;
+    }
+
+    lastMessage = scanResult.message || lastMessage;
+  }
+
+  updateFaceStatus('error', `${lastMessage}<br><a href="/face-verify" style="color: inherit; text-decoration: underline;">Re-verify your face</a>`);
+  stopFaceScan(false);
+}
+
+async function scanFramesForMatch(video, durationMs, intervalMs) {
+  const startedAt = Date.now();
+  const frames = [];
+
+  while (!faceScanAbort && Date.now() - startedAt < durationMs && frames.length < 5) {
+    const blob = await captureFaceFrame(video);
+    frames.push(blob);
+    updateFaceStatus('scanning', `Capturing secure sample ${frames.length}/5...`);
+    await wait(intervalMs);
+  }
+
+  if (!frames.length) {
+    return { success: false, message: 'Unable to capture face samples' };
+  }
+
+  updateFaceStatus('scanning', 'Verifying secure face samples...');
+  return identifyFaceBurst(frames);
+}
+
+function captureFaceFrame(video) {
+  return new Promise((resolve, reject) => {
+    if (!video.videoWidth || !video.videoHeight) {
+      reject(new Error('Camera is not ready.'));
+      return;
+    }
+
+    const canvas = document.createElement('canvas');
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    canvas.getContext('2d').drawImage(video, 0, 0);
+    canvas.toBlob(blob => {
+      if (blob) resolve(blob);
+      else reject(new Error('Unable to capture camera frame.'));
+    }, 'image/jpeg', 0.92);
+  });
+}
+
+async function identifyFaceBlob(blob) {
+  const formData = new FormData();
+  formData.append('image', blob, 'face.jpg');
+
+  const response = await fetch('/api/face/identify', {
+    method: 'POST',
+    body: formData,
+    credentials: 'same-origin'
+  });
+  const data = await response.json();
+  return response.ok && data.success
+    ? { success: true, ...data }
+    : { success: false, message: data.message || 'Face not recognized' };
+}
+
+async function identifyFaceBurst(blobs) {
+  const formData = new FormData();
+  blobs.forEach((blob, index) => {
+    formData.append(`face_image_${index + 1}`, blob, `face_${index + 1}.jpg`);
+  });
+
+  const response = await fetch('/api/face/identify-burst', {
+    method: 'POST',
+    body: formData,
+    credentials: 'same-origin'
+  });
+  const data = await response.json();
+  return response.ok && data.success
+    ? { success: true, ...data }
+    : { success: false, message: data.message || 'Face not recognized' };
+}
+
+function completeFaceLogin(data) {
+  updateFaceStatus('success', `Welcome back, ${data.student_name}!`);
+  localStorage.setItem('studentName', data.student_name);
+  localStorage.setItem('studentEmail', data.email || '');
+  localStorage.setItem('studentRoll', data.roll_number || '');
+  localStorage.setItem('loginMethod', 'faceid');
+  stopFaceScan(false);
+  window.location.href = '/dashboard';
+}
+
+function wait(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+function stopFaceScan(resetStatus = true) {
+  if (faceStream) {
+    faceStream.getTracks().forEach(track => track.stop());
+    faceStream = null;
+  }
+  
+  const videoContainer = document.getElementById('videoContainer');
+  const faceOverlay = document.getElementById('faceOverlay');
+  const scanBtn = document.getElementById('scanBtn');
+  
+  videoContainer.classList.remove('scanning');
+  faceOverlay.classList.remove('hidden');
+  isScanning = false;
+  
+  scanBtn.disabled = false;
+  scanBtn.innerHTML = '<i class="fas fa-camera"></i> Start Scan';
+  if (resetStatus) {
+    updateFaceStatus('info', 'Position your face in the frame');
+  }
+}
+
+function updateFaceStatus(type, message) {
+  const faceStatus = document.getElementById('faceStatus');
+  faceStatus.className = `face-status ${type}`;
+  
+  const icons = {
+    info: 'fa-info-circle',
+    scanning: 'fa-spinner fa-spin',
+    success: 'fa-check-circle',
+    error: 'fa-exclamation-circle'
+  };
+  
+  faceStatus.innerHTML = `<i class="fas ${icons[type]}"></i> ${message}`;
+}
+
+function cameraLoginError(error) {
+  if (error && error.name === 'NotAllowedError') {
+    return 'Camera access denied. Please allow camera access.';
+  }
+  if (error && error.name === 'NotFoundError') {
+    return 'No camera found on this device.';
+  }
+  return error.message || 'Unable to start face login.';
+}
+
+// Admin Login
+async function loginAsAdmin(e) {
+  e.preventDefault();
+  
+  const username = document.getElementById('adminUsername').value;
+  const password = document.getElementById('adminPassword').value;
+  const adminLoginBtn = document.getElementById('adminLoginBtn');
+  
+  adminLoginBtn.disabled = true;
+  adminLoginBtn.innerHTML = '<span class="spinner"></span> Signing in...';
+  
+  try {
+    const response = await fetch('/api/admin/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username, password }),
+      credentials: 'same-origin'
+    });
+    
+    const data = await response.json();
+    
+    if (response.ok && data.success) {
+      // Store admin token
+      localStorage.setItem('adminToken', data.token || 'admin-session');
+      localStorage.setItem('adminUsername', username);
+      
+      // Redirect to admin panel
+      window.location.href = '/admin';
+    } else {
+      throw new Error(data.message || 'Invalid admin credentials');
+    }
+  } catch (error) {
+    alert('Admin login failed: ' + error.message);
+    adminLoginBtn.disabled = false;
+    adminLoginBtn.innerHTML = '<i class="fas fa-shield-alt"></i> Admin Sign In';
+  }
+}
+
+// Cleanup on page unload
+window.addEventListener('beforeunload', () => {
+  if (faceStream) {
+    faceStream.getTracks().forEach(track => track.stop());
+  }
+});
+</script>
+
+</body>
+</html>
